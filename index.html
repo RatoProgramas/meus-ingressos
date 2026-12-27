@@ -9,13 +9,12 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><div class="top"><h1>Meus ingressos</h1><button class="ic" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
+<header><div class="top"><h1>Meus ingressos</h1><div class="tb"><button class="ic" id="add" aria-label="Adicionar filme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><button class="ic" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div>
 <p id="count" role="status"></p>
 <button id="inst" hidden>Instalar no celular</button>
 <div class="tools" id="tools" hidden><input id="q" type="search" placeholder="Buscar na coleção" aria-label="Buscar na coleção">
 <select id="sort" aria-label="Ordenar"><option value="new">Recentes</option><option value="old">Antigos</option><option value="az">A a Z</option><option value="top">Favoritos</option></select></div></header>
 <main><p id="msg" role="alert" hidden></p><div id="out"></div></main>
-<button id="add" class="main">Adicionar filme</button>
 
 <dialog id="find" aria-label="Buscar filme"><div class="fh"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Nome do filme" aria-label="Nome do filme"><button id="fx">Cancelar</button></div><div id="res" aria-live="polite"></div></dialog>
 
