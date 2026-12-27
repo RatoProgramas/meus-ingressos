@@ -26,7 +26,7 @@ document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.outer
 
 /* ---------- lista ---------- */
 const date=t=>[t.day,t.month&&M[t.month-1],t.year].filter(Boolean).join(' ');
-const stars=t=>'★'.repeat(+t.stars||0);
+const stars=t=>{const n=+t.stars||0;return '★'.repeat(n)+(n%1?'½':'')}; // 4.5 vira ★★★★½
 const key=t=>(+t.year||0)*1e4+(+t.month||0)*100+(+t.day||0);
 const num=t=>String(rows.indexOf(t)+1).padStart(4,'0');
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -217,7 +217,7 @@ $('impf').onchange=async()=>{
   const j=JSON.parse(await f.text());if(j.app!=='meus-ingressos'||!Array.isArray(j.ingressos))throw 0;
   const L=j.ingressos.filter(t=>t&&typeof t.id==='string'&&typeof t.title==='string'&&t.title).map(t=>{
    const r=Object.fromEntries(F.map(k=>[k,String(t[k]??'').slice(0,400)])),g=t.film&&typeof t.film==='object'?t.film:null;
-   r.stars=/^[1-5]$/.test(r.stars)?r.stars:'';r.month=/^([1-9]|1[0-2])$/.test(r.month)?r.month:'';
+   r.stars=/^([1-5]|[0-4]\.5)$/.test(r.stars)?r.stars:'';r.month=/^([1-9]|1[0-2])$/.test(r.month)?r.month:'';
    return {...r,id:t.id.slice(0,80),tmdb:Number.isInteger(t.tmdb)?t.tmdb:0,film:g&&Object.fromEntries(['year','original','director','genre','runtime'].map(k=>[k,String(g[k]??'').slice(0,300)])),poster:okPath(t.poster)?t.poster:'',photo:fromData(t.photo),created:+t.created||Date.now()}});
   await tx('readwrite',s=>{for(const t of L)s.put(t)});await load();$('conf').close();toast(L.length===1?'1 ingresso trazido':L.length+' ingressos trazidos');
  }catch{toast('Esse arquivo não é uma cópia dos seus ingressos.')}
