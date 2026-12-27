@@ -30,9 +30,21 @@ const stars=t=>'★'.repeat(+t.stars||0);
 const key=t=>(+t.year||0)*1e4+(+t.month||0)*100+(+t.day||0);
 const num=t=>String(rows.indexOf(t)+1).padStart(4,'0');
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// quantas linhas o título ocupa em cada tamanho (medidas em % da largura do ingresso, iguais às do style.css)
+const pen=document.createElement('canvas').getContext('2d');
+function tam(title){
+ pen.font='100px Anton,Impact,sans-serif';
+ const W=43.5,ws=title.toUpperCase().split(/\s+/),w=x=>pen.measureText(x).width/100;
+ for(const [c,size,max] of [['',6.1,3],['m',4.8,4]]){
+  let n=1,line='',ok=true;
+  for(const x of ws){if(w(x)*size>W){ok=false;break}const j=line?line+' '+x:x;if(w(j)*size>W){n++;line=x}else line=j}
+  if(ok&&n<=max)return c;
+ }
+ return 's';
+}
 function ticket(t){
- const n=t.title.length, seat=[t.room&&'Sala '+t.room,t.seat].filter(Boolean).join(' · ');
- return `<button class="t" data-id="${esc(t.id)}" aria-label="Abrir ingresso de ${esc(t.title)}"><span class="p">${poster(t)}</span><span class="i"><span class="cine">${esc(t.cinema||'Cinema')}</span><b class="${n>34?'s':n>18?'m':''}">${esc(t.title)}</b><span class="l">${esc([date(t),t.time].filter(Boolean).join(' · '))}</span><span class="l">${esc(seat)}</span><span class="l star">${stars(t)}</span></span><span class="k"><span class="a">ADMIT ONE</span><span class="n">Nº ${num(t)}</span></span></button>`;
+ const room=t.room&&(/^sala\b/i.test(t.room)?t.room:'Sala '+t.room);
+ return `<button class="t" data-id="${esc(t.id)}" aria-label="Abrir ingresso de ${esc(t.title)}"><span class="p">${poster(t)}</span><span class="i"><span class="cine">${esc(t.cinema||'Cinema')}</span><b class="${tam(t.title)}">${esc(t.title)}</b><span class="l">${esc([date(t),t.time].filter(Boolean).join(' · '))}</span><span class="l duo"><span>${esc(room||t.seat)}</span>${room&&t.seat?`<span> · ${esc(t.seat)}</span>`:''}</span><span class="l star">${stars(t)}</span></span><span class="k"><span class="a">ADMIT ONE</span><span class="n">Nº ${num(t)}</span></span></button>`;
 }
 function draw(){
  const q=norm($('q').value.trim()), s=$('sort').value;
@@ -226,5 +238,6 @@ $('inst').onclick=async()=>{
 };
 $('hx').onclick=()=>$('how').close();$('mexp').onclick=()=>$('exp').click();
 
+document.fonts?.load('100px Anton').then(draw).catch(()=>{}); // refaz as medidas quando a letra chega
 load().catch(()=>{$('msg').textContent='Este navegador não deixou abrir a coleção. Se estiver em aba anônima, abra em uma aba normal.';$('msg').hidden=false;$('add').disabled=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});

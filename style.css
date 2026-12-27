@@ -1,7 +1,7 @@
 :root{color-scheme:dark;--bg:#0f0f11;--deep:#1b1b1e;--ink:#161618;--paper:#ece9e2;--soft:#a9a9af}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{height:100%}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100%;color:#f4f3f0;font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;
  background:var(--bg)}
 header,main{max-width:1240px;margin:auto;padding-inline:16px}
@@ -31,16 +31,19 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .t>*{overflow:hidden;height:100%}
 .p{display:block;background:#26262a}
 .p img,.p svg{display:block;width:100%;height:100%;object-fit:cover}
-.i{display:flex;flex-direction:column;padding:3.4cqw 3cqw 3cqw 3.6cqw;font:700 max(13px,3.8cqw)/1.25 "Courier Prime",Courier,monospace}
+.i{display:flex;flex-direction:column;padding:3.4cqw 3cqw 3cqw 3.6cqw;font:700 3.7cqw/1.25 "Courier Prime",Courier,monospace}
 .i>*{display:block}
 .i .l,.i .cine{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
-.i b{font:400 7.6cqw/1.12 Anton,Impact,sans-serif;margin:.4cqw 0 auto;padding-top:1.2cqw;text-transform:uppercase;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;flex:none}
-.i b.m{font-size:6.2cqw}.i b.s{font-size:5.2cqw}
+/* título: um tamanho só; .m e .s entram apenas quando o nome não cabe (ver tam() em app.js) */
+.i b{font:400 6.1cqw/1.2 Anton,Impact,sans-serif;margin:.4cqw 0 auto;padding-top:.6cqw;text-transform:uppercase;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:break-word;flex:none}
+.i b.m{font-size:4.8cqw;-webkit-line-clamp:4}.i b.s{font-size:4.2cqw;-webkit-line-clamp:4}
+/* linhas de dados: mesma altura sempre, mesmo vazias */
+.i .l{height:1.25em}.i .l.duo{display:flex;white-space:pre}.duo span{flex:none}.duo span:first-child{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 .star{letter-spacing:.08em}
 .k{border-left:2px dashed #16161888;display:flex;flex-direction:column;align-items:center;justify-content:center;writing-mode:vertical-rl;gap:.4cqw;padding-right:2cqw;line-height:1.05}
 .k span{display:block;text-align:center}
 .k .a{font:400 7.6cqw/1.05 Anton,Impact,sans-serif}
-.k .n{font:700 max(13px,3.6cqw)/1.2 "Courier Prime",monospace}
+.k .n{font:700 3.6cqw/1.2 "Courier Prime",monospace}
 .blank .p{background:none;border-right:2px dashed #16161866;display:grid;place-items:center}
 .blank .p svg{width:44%;height:auto}
 
