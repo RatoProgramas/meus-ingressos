@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <header><div class="top"><h1>Meus ingressos</h1><button class="ic" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
 <p id="count" role="status"></p>
+<button id="inst" hidden>Instalar no celular</button>
 <div class="tools" id="tools" hidden><input id="q" type="search" placeholder="Buscar na coleção" aria-label="Buscar na coleção">
 <select id="sort" aria-label="Ordenar"><option value="new">Recentes</option><option value="old">Antigos</option><option value="az">A a Z</option><option value="top">Favoritos</option></select></div></header>
 <main><p id="msg" role="alert" hidden></p><div id="out"></div></main>
@@ -43,5 +44,7 @@
 <div class="r r2"><button id="exp" class="main">Salvar cópia</button><button id="imp">Trazer cópia</button></div><input id="impf" type="file" accept=".json,application/json" hidden>
 <h3>Busca de filmes</h3><p id="kst"></p><button id="kch">Trocar chave</button>
 <p>Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p><button id="cx">Fechar</button></div></dialog>
+<dialog id="how" aria-labelledby="ht"><div class="box"><h2 id="ht">Instalar no celular</h2><p>O catálogo ganha um ícone, abre em tela cheia e funciona sem internet.</p><ol id="steps"></ol>
+<div id="move" hidden><p>Seus ingressos não passam sozinhos para o ícone. Salve uma cópia agora e, no app instalado, abra Ajustes e toque em Trazer cópia. Cole a chave do TMDB de novo também.</p><button id="mexp">Salvar cópia</button></div><button id="hx" class="main">Fechar</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="app.js"></script></body></html>

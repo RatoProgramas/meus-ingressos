@@ -211,5 +211,20 @@ $('impf').onchange=async()=>{
  }catch{toast('Esse arquivo não é uma cópia dos seus ingressos.')}
 };
 
+/* ---------- instalação ---------- */
+const naTela=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+let convite=null;
+$('inst').hidden=naTela();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;$('inst').hidden=naTela()});
+addEventListener('appinstalled',()=>{convite=null;$('inst').hidden=true;$('how').close();toast('App instalado')});
+$('inst').onclick=async()=>{
+ if(convite){const e=convite;convite=null;e.prompt();await e.userChoice.catch(()=>{});return}
+ $('steps').innerHTML=(ios?['Abra esta página no Safari.','Toque no botão Compartilhar.','Escolha Adicionar à Tela de Início e confirme.']:['Abra esta página no Chrome.','Toque nos três pontinhos, no alto da tela.','Escolha Instalar app ou Adicionar à tela inicial.']).map(x=>`<li>${x}</li>`).join('');
+ // no iPhone, o ícone guarda os dados separados do Safari
+ $('move').hidden=!(ios&&rows.length);$('how').showModal();
+};
+$('hx').onclick=()=>$('how').close();$('mexp').onclick=()=>$('exp').click();
+
 load().catch(()=>{$('msg').textContent='Este navegador não deixou abrir a coleção. Se estiver em aba anônima, abra em uma aba normal.';$('msg').hidden=false;$('add').disabled=true});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});

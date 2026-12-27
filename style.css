@@ -99,5 +99,6 @@ fieldset{border:0;padding:0;margin:0}
 #file:focus-visible+#pics label{outline:3px solid #fff}
 .lg{display:flex;justify-content:space-between;align-items:center}
 .lg button{background:none;text-decoration:underline;padding:0 4px;min-height:44px}
-#conf .box{padding:20px 18px}#conf h2{margin:0}#conf h3{margin:8px 0 0;font-size:17px}#conf p{color:var(--soft)}
+#conf .box,#how .box{padding:20px 18px}#conf h2,#how h2{margin:0}#how li{margin-bottom:6px}#move{display:grid;gap:12px}#conf h3{margin:8px 0 0;font-size:17px}#conf p{color:var(--soft)}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;background:#2f2f34;padding:12px 16px;border-radius:6px;z-index:3}
+#inst{width:100%;margin-bottom:16px}@media(min-width:700px){#inst{width:auto}}
